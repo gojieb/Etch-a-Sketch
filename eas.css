@@ -8,8 +8,8 @@
 .boxGrid {
     display: flex;
     flex-direction: column;
-    width: 768px;
-    height: 768px;
+    width: 740px;
+    height: 740px;
     border: solid;
     border-width: 1px;
     border-left-width: 2px;
@@ -31,4 +31,18 @@
     border-color: rgb(180, 180, 180);
     border-width: 1px;
     flex-grow: 1;
+}
+
+.buttonOff {
+    border: solid;
+    border-width: 2px;
+    border-top-left-radius: 6px;
+    border-bottom-left-radius: 6px;
+}
+
+.buttonOn {
+    border: solid;
+    border-width: 2px;
+    border-top-right-radius: 6px;
+    border-bottom-right-radius: 6px;
 }
