@@ -5,6 +5,13 @@
     align-items: center;
 }
 
+.btnContainer{
+    display: flex;
+    width: 740px;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
 .boxGrid {
     display: flex;
     flex-direction: column;

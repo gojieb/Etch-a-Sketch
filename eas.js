@@ -6,6 +6,20 @@ const btnContainer = document.createElement("div");
 const btnGridCount = document.createElement("button");
 const btnClear = document.createElement("button");
 const btnOpacity = document.createElement("button");
+
+const btnColorContainer = document.createElement("div");
+const btnBlack = document.createElement("button");
+const btnRed = document.createElement("button");
+const btnGreen = document.createElement("button");
+const btnBlue = document.createElement("button");
+const btnRand = document.createElement("button");
+btnColorContainer.textContent = "Set Color: ";
+btnBlack.textContent = "black";
+btnRed.textContent = "red";
+btnGreen.textContent = "green";
+btnBlue.textContent = "blue";
+btnRand.textContent = "random";
+
 btnGridCount.textContent = "Set Grid Size";
 btnClear.textContent = "Clear Grid";
 btnOpacity.textContent = "Soft Coloring: OFF";
@@ -19,11 +33,19 @@ boxGrid.classList.add("boxGrid");
 body.appendChild(container);
 container.appendChild(title);
 container.appendChild(btnContainer);
+btnContainer.classList.add("btnContainer");
 btnContainer.appendChild(btnGridCount);
+btnContainer.appendChild(btnColorContainer);
+btnColorContainer.appendChild(btnBlack);
+btnColorContainer.appendChild(btnRed);
+btnColorContainer.appendChild(btnGreen);
+btnColorContainer.appendChild(btnBlue);
+btnColorContainer.appendChild(btnRand);
 btnContainer.appendChild(btnOpacity);
+
 btnContainer.appendChild(btnClear);
-btnGridCount.style.marginBottom = "10px";
-btnClear.style.marginBottom = "10px";
+// btnGridCount.style.marginBottom = "10px";
+// btnClear.style.marginBottom = "10px";
 container.appendChild(boxGrid);
 
 btnGridCount.addEventListener('click', () => {
@@ -55,6 +77,16 @@ btnClear.addEventListener('click', resetGrid);
 
 let boxColor = "black";
 
+btnColorContainer.addEventListener('click', (e) => {
+    if (e.target !== e.currentTarget) {
+
+    }
+})
+
+function changeColor(boxColor) {
+
+}
+
 function randomColor() {
     const cRed = Math.floor(Math.random() * 256);
     const cGreen = Math.floor(Math.random() * 256);
@@ -74,26 +106,39 @@ function resetGrid() {
 }
 
 function createGrid() {
+    let boxOpacity = 0;
     for (i = 1; i <= gridCount; i++) {
         const boxRow = document.createElement("div");
         boxRow.classList.add("boxRow");
         boxGrid.appendChild(boxRow);
+
         for (j = 1; j <= gridCount; j++) {
-            let opacity = 0.1;
             const boxDiv = document.createElement("div");
             boxDiv.classList.add("boxDiv");
             boxRow.appendChild(boxDiv);
-            boxDiv.addEventListener('mouseover', () => {
-                if (opacityToggle) {
-                    opacity = opacity + 0.1;
-                } else {
-                    opacity = 1;
-                }
-                boxDiv.style.opacity = opacity;
-                boxDiv.style.backgroundColor = boxColor;
-            })
+            boxDiv.style.backgroundColor = "white";
         }
     }
+    boxGrid.addEventListener('mouseover', (e) => {
+        const blankColor = "rgb(255, 255, 255)";
+        const bgColor = window.getComputedStyle(e.target).backgroundColor;
+        boxOpacity = window.getComputedStyle(e.target).opacity;
+        console.log("boxOpacity " + boxOpacity);
+        if (e.target.matches(".boxDiv")) {
+            console.log("boxDiv hovered");
+            console.log(bgColor);
+            if (opacityToggle && bgColor === blankColor) {
+                boxOpacity = 0.2;
+            } else if (opacityToggle && bgColor !== blankColor){
+                boxOpacity = parseFloat(boxOpacity) + 0.2;
+                console.log("change boxOpacity " + boxOpacity);
+            } else {
+                boxOpacity = 1;
+            }
+            e.target.style.opacity = boxOpacity;
+            e.target.style.backgroundColor = boxColor;
+        }
+    })
 }
 
 createGrid();
