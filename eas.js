@@ -83,9 +83,27 @@ btnColorContainer.addEventListener('click', (e) => {
     }
 })
 
-function changeColor(boxColor) {
-
-}
+boxGrid.addEventListener('mouseover', (e) => {
+    const blankColor = "rgb(255, 255, 255)";
+    const bgColor = window.getComputedStyle(e.target).backgroundColor;
+    let boxOpacity = window.getComputedStyle(e.target).opacity;
+    console.log("hover start: boxOpacity " + boxOpacity);
+    if (e.target.matches(".boxDiv")) {
+        console.log("boxDiv hovered");
+        console.log(bgColor);
+        if (opacityToggle && bgColor === blankColor) {
+            console.log("box is blank");
+            boxOpacity = parseFloat(0.2);
+        } else if (opacityToggle && bgColor !== blankColor) {
+            boxOpacity = parseFloat(boxOpacity) + 0.2;
+            console.log("change boxOpacity " + boxOpacity);
+        } else {
+            boxOpacity = 1;
+        }
+        e.target.style.opacity = boxOpacity;
+        e.target.style.backgroundColor = boxColor;
+    }
+})
 
 function randomColor() {
     const cRed = Math.floor(Math.random() * 256);
@@ -96,6 +114,7 @@ function randomColor() {
 }
 
 function resetGrid() {
+    const boxDivs = container.getElementsByClassName("boxDiv");
     const boxRows = container.getElementsByClassName("boxRow");
     console.log(boxRows.length);
     while (boxRows.length > 0) {
@@ -106,7 +125,6 @@ function resetGrid() {
 }
 
 function createGrid() {
-    let boxOpacity = 0;
     for (i = 1; i <= gridCount; i++) {
         const boxRow = document.createElement("div");
         boxRow.classList.add("boxRow");
@@ -119,26 +137,6 @@ function createGrid() {
             boxDiv.style.backgroundColor = "white";
         }
     }
-    boxGrid.addEventListener('mouseover', (e) => {
-        const blankColor = "rgb(255, 255, 255)";
-        const bgColor = window.getComputedStyle(e.target).backgroundColor;
-        boxOpacity = window.getComputedStyle(e.target).opacity;
-        console.log("boxOpacity " + boxOpacity);
-        if (e.target.matches(".boxDiv")) {
-            console.log("boxDiv hovered");
-            console.log(bgColor);
-            if (opacityToggle && bgColor === blankColor) {
-                boxOpacity = 0.2;
-            } else if (opacityToggle && bgColor !== blankColor){
-                boxOpacity = parseFloat(boxOpacity) + 0.2;
-                console.log("change boxOpacity " + boxOpacity);
-            } else {
-                boxOpacity = 1;
-            }
-            e.target.style.opacity = boxOpacity;
-            e.target.style.backgroundColor = boxColor;
-        }
-    })
 }
 
 createGrid();
