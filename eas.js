@@ -19,15 +19,15 @@ btnRed.textContent = "red";
 btnGreen.textContent = "green";
 btnBlue.textContent = "blue";
 btnRand.textContent = "random";
-
 btnGridCount.textContent = "Set Grid Size";
 btnClear.textContent = "Clear Grid";
 btnOpacity.textContent = "Soft Coloring: OFF";
+btnOpacity.style.width = "128px";
 
 const boxGrid = document.createElement("div");
 let gridCount = 16;
 
-title.textContent = "Etch-a-Sketch";
+title.textContent = "Etch a Sketch";
 container.classList.add("container");
 boxGrid.classList.add("boxGrid");
 body.appendChild(container);
@@ -41,18 +41,19 @@ btnColorContainer.appendChild(btnRed);
 btnColorContainer.appendChild(btnGreen);
 btnColorContainer.appendChild(btnBlue);
 btnColorContainer.appendChild(btnRand);
+btnBlack.classList.add("buttonColor");
 btnContainer.appendChild(btnOpacity);
 
 btnContainer.appendChild(btnClear);
-// btnGridCount.style.marginBottom = "10px";
-// btnClear.style.marginBottom = "10px";
 container.appendChild(boxGrid);
+
+
+//button listeners
 
 btnGridCount.addEventListener('click', () => {
     const lastGridCount = gridCount;
-    gridCount = prompt("Enter grid size (min 3, max 128):");
-    console.log(typeof (gridCount));
-    if (isNaN(gridCount) || gridCount < 3 || gridCount > 128) {
+    gridCount = prompt("Enter grid size (min 3, max 100):");
+    if (isNaN(gridCount) || gridCount < 3 || gridCount > 100) {
         //limit minimum size to 8x8
         //fixed error if user clicked ok or enter without any input
         alert("not a valid value");
@@ -76,10 +77,30 @@ btnOpacity.addEventListener('click', () => {
 btnClear.addEventListener('click', resetGrid);
 
 let boxColor = "black";
-
 btnColorContainer.addEventListener('click', (e) => {
     if (e.target !== e.currentTarget) {
-
+        const colorButtons = btnColorContainer.getElementsByClassName("buttonColor");
+        for (i = 0; i < colorButtons.length; i++){
+            colorButtons[i].classList.remove("buttonColor");
+        }
+        e.target.classList.add("buttonColor");
+        switch (e.target.textContent) {
+            case "black":
+                boxColor = "black";
+                break;
+            case "red":
+                boxColor = "red";
+                break;
+            case "green":
+                boxColor = "green";
+                break;
+            case "blue":
+                boxColor = "blue";
+                break;
+            case "random":
+                boxColor = "random";
+                break;
+        }
     }
 })
 
@@ -87,23 +108,26 @@ boxGrid.addEventListener('mouseover', (e) => {
     const blankColor = "rgb(255, 255, 255)";
     const bgColor = window.getComputedStyle(e.target).backgroundColor;
     let boxOpacity = window.getComputedStyle(e.target).opacity;
-    console.log("hover start: boxOpacity " + boxOpacity);
     if (e.target.matches(".boxDiv")) {
-        console.log("boxDiv hovered");
-        console.log(bgColor);
         if (opacityToggle && bgColor === blankColor) {
-            console.log("box is blank");
             boxOpacity = parseFloat(0.2);
         } else if (opacityToggle && bgColor !== blankColor) {
             boxOpacity = parseFloat(boxOpacity) + 0.2;
-            console.log("change boxOpacity " + boxOpacity);
         } else {
             boxOpacity = 1;
         }
         e.target.style.opacity = boxOpacity;
-        e.target.style.backgroundColor = boxColor;
+
+        if (boxColor === "random") {
+            e.target.style.backgroundColor = randomColor();
+        } else {
+            e.target.style.backgroundColor = boxColor;
+        }
     }
 })
+
+
+//functions
 
 function randomColor() {
     const cRed = Math.floor(Math.random() * 256);
@@ -114,9 +138,8 @@ function randomColor() {
 }
 
 function resetGrid() {
-    const boxDivs = container.getElementsByClassName("boxDiv");
     const boxRows = container.getElementsByClassName("boxRow");
-    console.log(boxRows.length);
+    console.log(`grid size: ${gridCount}`);
     while (boxRows.length > 0) {
         let boxRow = boxRows[0];
         boxRow.parentNode.removeChild(boxRow);
